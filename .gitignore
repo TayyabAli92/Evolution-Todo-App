@@ -1,0 +1,53 @@
+# Node.js
+node_modules/
+dist/
+build/
+.next/
+out/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Env files
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmpclaude-*
+nul
+
+# Test scripts (debugging only)
+test_*.js
+test_*.py
+*_test.js
+*_test.py
+simple_*.js
+debug_*.js
+check_*.js
+validate_*.js
+verify_*.js
+create_fetch_test.js
+fetch_test.html
+
+# Batch files
+*.bat
+
+# Temporary OpenAPI files
+temp_*.json
+*_current.json
+*_updated.json
+response.txt

@@ -1,55 +1,52 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+# Sync Impact Report
+Version change: 0.0.0 -> 1.0.0
+- Added sections: Core Architecture, Development Law, Security & Authentication Law, Data Law
+- Modified principles: Full SDD adherence, Authentication mandatory, Neon DB persistence
+- Templates updated: plan-template.md, spec-template.md, tasks-template.md (aligned with monorepo)
+- Follow-up TODOs: Initial ratification date set to today.
+-->
+
+# Hackathon Todo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development (SDD)
+All development strictly follows the sequence: Write Spec → Generate Plan → Break into Tasks → Implement via Claude Code. No manual coding or phase skipping is permitted.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Authentication Mandatory
+All users must authenticate using Better Auth (JWT-based). No unauthenticated route access is allowed. Every API request must include a valid Authorization: Bearer <JWT> header.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Data Isolation & Security
+The backend must verify user ownership for every database operation. All API responses must be filtered by the authenticated user ID. Unauthorized requests must return a 401 status code.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Monorepo Integrity
+The project maintains a strict monorepo structure with Next.js (App Router) for the frontend and Python FastAPI for the backend. Code sharing is limited to defined specifications.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Persistent Database
+Neon Serverless PostgreSQL (via SQLModel ORM) is the sole source of truth. All task data must be persistent and user-scoped.
 
-### [PRINCIPLE_6_NAME]
+### VI. Agentic Dev Stack
+All execution is controlled via .claude/agents and .claude/skills. Spec-Kit Plus serves as the immutable source of truth for all requirements and plans.
 
+## Functional Scope
 
-[PRINCIPLE__DESCRIPTION]
+### Hierarchy of Complexity
+- Basic: CRUD operations (Add, Delete, Update, View, Mark Complete)
+- Intermediate: Priorities, Categories, Search, Filter, Sort
+- Advanced: Recurring tasks, Reminders, and Intelligent dev stack behaviors
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### API & UI Contracts
+Endpoints defined in `/specs/api/rest-endpoints.md` must remain stable. The frontend is restricted to Next.js components with no direct database access.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Amendment Procedure
+The constitution supersedes all other practices. Amendments require documentation, architectural review, and a migration plan for affected specifications or code.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Compliance
+All PRs and agent executions must verify compliance with these principles. Complexity must be justified in implementation plans.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-08 | **Last Amended**: 2026-01-08
