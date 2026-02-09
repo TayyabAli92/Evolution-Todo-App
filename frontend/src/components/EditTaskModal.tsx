@@ -20,7 +20,7 @@ const EditTaskModal: React.FC<EditTaskModalProps> = ({
 }) => {
   const [title, setTitle] = useState(task.title);
   const [description, setDescription] = useState(task.description || '');
-  const [priority, setPriority] = useState<'low' | 'medium' | 'high'>(task.priority as 'low' | 'medium' | 'high');
+  const [priority, setPriority] = useState<'Low' | 'Medium' | 'High'>(task.priority as 'Low' | 'Medium' | 'High');
   const [dueDate, setDueDate] = useState(task.due_date || '');
   const [categoryId, setCategoryId] = useState(task.category_id || '');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -107,12 +107,12 @@ const EditTaskModal: React.FC<EditTaskModalProps> = ({
                 <select
                   id="edit-priority"
                   value={priority}
-                  onChange={(e) => setPriority(e.target.value as 'low' | 'medium' | 'high')}
+                  onChange={(e) => setPriority(e.target.value as 'Low' | 'Medium' | 'High')}
                   className="w-full px-4 py-3 border-2 text-yellow-300 border-yellow-500/50 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all duration-300 bg-gray-800 font-mono shadow-[0_0_10px_rgba(234,179,8,0.2)]"
                 >
-                  <option value="low">LOW</option>
-                  <option value="medium">MEDIUM</option>
-                  <option value="high">HIGH</option>
+                  <option value="Low">LOW</option>
+                  <option value="Medium">MEDIUM</option>
+                  <option value="High">HIGH</option>
                 </select>
               </div>
 

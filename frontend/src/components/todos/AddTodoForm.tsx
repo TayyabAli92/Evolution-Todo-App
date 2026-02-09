@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { TodoCreate } from '../../types';
+import { getErrorMessage } from '../../lib/error-utils';
 
 interface AddTodoFormProps {
   onAddTodo: (todo: Omit<TodoCreate, 'user_id'>) => void;
@@ -10,7 +11,7 @@ interface AddTodoFormProps {
 const AddTodoForm: React.FC<AddTodoFormProps> = ({ onAddTodo }) => {
   const [title, setTitle] = useState<string>('');
   const [description, setDescription] = useState<string>('');
-  const [priority, setPriority] = useState<'low' | 'medium' | 'high'>('medium');
+  const [priority, setPriority] = useState<'Low' | 'Medium' | 'High'>('Medium');
   const [dueDate, setDueDate] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -37,10 +38,11 @@ const AddTodoForm: React.FC<AddTodoFormProps> = ({ onAddTodo }) => {
       // Reset form
       setTitle('');
       setDescription('');
-      setPriority('medium');
+      setPriority('Medium');
       setDueDate('');
     } catch (err: any) {
-      setError(err.message || 'Failed to add todo');
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage || 'Failed to add todo');
     } finally {
       setLoading(false);
     }
@@ -104,12 +106,12 @@ const AddTodoForm: React.FC<AddTodoFormProps> = ({ onAddTodo }) => {
               <select
                 id="priority"
                 value={priority}
-                onChange={(e) => setPriority(e.target.value as 'low' | 'medium' | 'high')}
+                onChange={(e) => setPriority(e.target.value as 'Low' | 'Medium' | 'High')}
                 className="mt-1 block w-full bg-white border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
               >
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
               </select>
             </div>
 

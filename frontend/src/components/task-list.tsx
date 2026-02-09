@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { apiClient } from "@/lib/api-client";
 import { TaskRead } from "@/types/task";
 import TaskEditForm from "./task-edit-form";
+import { getErrorMessage } from "@/lib/error-utils";
 
 interface TaskListProps {}
 
@@ -100,8 +101,8 @@ export default function TaskList({}: TaskListProps) {
                             padding: "2px 6px",
                             borderRadius: "4px",
                             fontSize: "0.8em",
-                            backgroundColor: task.priority === "high" ? "#ffcccc" :
-                                           task.priority === "medium" ? "#ffffcc" : "#ccffcc"
+                            backgroundColor: task.priority === "High" ? "#ffcccc" :
+                                           task.priority === "Medium" ? "#ffffcc" : "#ccffcc"
                           }}
                         >
                           {task.priority}

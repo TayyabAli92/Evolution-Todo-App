@@ -31,14 +31,13 @@ export interface LoginResponse {
 
 // Task-related types (updated to match new API structure)
 export interface Task {
-  id: string; // UUID from backend
+  id: number; // Integer ID from backend task_new model
   title: string;
   description?: string;
-  is_completed: boolean; // Matches backend TodoItem model
-  priority: 'low' | 'medium' | 'high';
+  completed: boolean; // Matches backend task_new model
+  priority: 'High' | 'Medium' | 'Low'; // Capitalized to match backend enum
   due_date?: string;
-  category_id?: string; // Added for category association
-  user_id: string; // Matches backend TodoItem model
+  owner_id: number; // Matches backend task_new model
   created_at: string;
   updated_at: string;
 }
@@ -46,19 +45,17 @@ export interface Task {
 export interface TaskCreate {
   title: string;
   description?: string;
-  is_completed?: boolean; // Matches backend TodoItem model
-  priority?: 'low' | 'medium' | 'high';
+  completed?: boolean; // Matches backend task_new model
+  priority?: 'High' | 'Medium' | 'Low'; // Capitalized to match backend enum
   due_date?: string;
-  category_id?: string; // Added for category association
 }
 
 export interface TaskUpdate {
   title?: string;
   description?: string;
-  is_completed?: boolean; // Matches backend TodoItem model
-  priority?: 'low' | 'medium' | 'high';
+  completed?: boolean; // Matches backend task_new model
+  priority?: 'High' | 'Medium' | 'Low'; // Capitalized to match backend enum
   due_date?: string;
-  category_id?: string; // Added for category association
 }
 
 // Category-related types
@@ -102,7 +99,7 @@ export interface Todo {
   description?: string;
   is_completed: boolean; // Matches backend TodoItem model
   status: 'pending' | 'in_progress' | 'completed'; // Derived from is_completed for UI
-  priority: 'low' | 'medium' | 'high';
+  priority: 'High' | 'Medium' | 'Low'; // Capitalized to match backend enum
   due_date?: string;
   category_id?: string; // Added for category association
   user_id: string; // Matches backend TodoItem model
@@ -115,7 +112,7 @@ export interface TodoCreate {
   description?: string;
   is_completed?: boolean; // Matches backend TodoItem model
   status?: 'pending' | 'in_progress' | 'completed'; // Derived from is_completed for UI
-  priority?: 'low' | 'medium' | 'high';
+  priority?: 'High' | 'Medium' | 'Low'; // Capitalized to match backend enum
   due_date?: string;
   category_id?: string; // Added for category association
 }
@@ -125,7 +122,7 @@ export interface TodoUpdate {
   description?: string;
   is_completed?: boolean; // Matches backend TodoItem model
   status?: 'pending' | 'in_progress' | 'completed'; // Derived from is_completed for UI
-  priority?: 'low' | 'medium' | 'high';
+  priority?: 'High' | 'Medium' | 'Low'; // Capitalized to match backend enum
   due_date?: string;
   category_id?: string; // Added for category association
 }

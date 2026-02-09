@@ -5,13 +5,13 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { apiClient } from '@/lib/api';
 import { Task } from '@/types';
+import { getErrorMessage } from '@/lib/error-utils';
 
 interface TaskFormData {
   title: string;
   description: string;
-  priority: 'low' | 'medium' | 'high';
+  priority: 'Low' | 'Medium' | 'High';
   due_date?: string;
-  category_id?: string;
 }
 
 export default function DashboardPage() {
@@ -23,17 +23,15 @@ export default function DashboardPage() {
   const [newTask, setNewTask] = useState<TaskFormData>({
     title: '',
     description: '',
-    priority: 'medium',
-    due_date: '',
-    category_id: ''
+    priority: 'Medium',
+    due_date: ''
   });
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [editTask, setEditTask] = useState<TaskFormData>({
     title: '',
     description: '',
-    priority: 'medium',
-    due_date: '',
-    category_id: ''
+    priority: 'Medium',
+    due_date: ''
   });
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
@@ -56,7 +54,8 @@ export default function DashboardPage() {
       const tasksData = await apiClient.getTasks();
       setTasks(tasksData);
     } catch (err: any) {
-      setError(err.message || 'Failed to load tasks');
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage || 'Failed to load tasks');
     } finally {
       setLoading(false);
     }
@@ -88,14 +87,14 @@ export default function DashboardPage() {
       setNewTask({
         title: '',
         description: '',
-        priority: 'medium',
-        due_date: '',
-        category_id: ''
+        priority: 'Medium',
+        due_date: ''
       });
       setShowAddForm(false);
       setError(null);
     } catch (err: any) {
-      setError(err.message || 'Failed to create task');
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage || 'Failed to create task');
     }
   };
 
@@ -105,31 +104,32 @@ export default function DashboardPage() {
     if (!editingTask || !validateForm(editTask)) return;
 
     try {
-      const updatedTask = await apiClient.updateTask(editingTask.id, editTask);
+      const updatedTask = await apiClient.updateTask(String(editingTask.id), editTask);
       setTasks(tasks.map(task => task.id === editingTask.id ? updatedTask : task));
       setEditingTask(null);
       setEditTask({
         title: '',
         description: '',
-        priority: 'medium',
-        due_date: '',
-        category_id: ''
+        priority: 'Medium',
+        due_date: ''
       });
       setError(null);
     } catch (err: any) {
-      setError(err.message || 'Failed to update task');
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage || 'Failed to update task');
     }
   };
 
-  const handleDeleteTask = async (taskId: string) => {
+  const handleDeleteTask = async (taskId: string | number) => {
     if (!window.confirm('Are you sure you want to delete this task?')) return;
 
     try {
-      await apiClient.deleteTask(taskId);
+      await apiClient.deleteTask(String(taskId));
       setTasks(tasks.filter(task => task.id !== taskId));
       setError(null);
     } catch (err: any) {
-      setError(err.message || 'Failed to delete task');
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage || 'Failed to delete task');
     }
   };
 
@@ -138,9 +138,8 @@ export default function DashboardPage() {
     setEditTask({
       title: task.title,
       description: task.description || '',
-      priority: task.priority as 'low' | 'medium' | 'high',
-      due_date: task.due_date || '',
-      category_id: task.category_id || ''
+      priority: task.priority as 'Low' | 'Medium' | 'High',
+      due_date: task.due_date || ''
     });
   };
 
@@ -149,9 +148,8 @@ export default function DashboardPage() {
     setEditTask({
       title: '',
       description: '',
-      priority: 'medium',
-      due_date: '',
-      category_id: ''
+      priority: 'Medium',
+      due_date: ''
     });
   };
 
@@ -319,25 +317,25 @@ export default function DashboardPage() {
                 <div
                   key={task.id}
                   className={`p-6 rounded-lg border ${
-                    task.is_completed
+                    task.completed
                       ? 'border-green-500/50 bg-green-900/10'
-                      : task.priority === 'high'
+                      : task.priority === 'High'
                         ? 'border-red-500/50 bg-red-900/10'
-                        : task.priority === 'medium'
+                        : task.priority === 'Medium'
                           ? 'border-yellow-500/50 bg-yellow-900/10'
                           : 'border-cyan-500/50 bg-cyan-900/10'
                   }`}
                 >
                   <div className="flex justify-between items-start mb-3">
                     <h3 className={`font-bold ${
-                      task.is_completed ? 'line-through text-gray-400' : 'text-white'
+                      task.completed ? 'line-through text-gray-400' : 'text-white'
                     }`}>
                       {task.title}
                     </h3>
                     <span className={`px-2 py-1 rounded text-xs ${
-                      task.priority === 'high'
+                      task.priority === 'High'
                         ? 'bg-red-500/30 text-red-300'
-                        : task.priority === 'medium'
+                        : task.priority === 'Medium'
                           ? 'bg-yellow-500/30 text-yellow-300'
                           : 'bg-cyan-500/30 text-cyan-300'
                     }`}>

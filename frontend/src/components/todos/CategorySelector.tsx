@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Category, CategoryCreate } from '../../types';
 import { apiClient } from '../../lib/api';
+import { getErrorMessage } from '../../lib/error-utils';
 
 interface CategorySelectorProps {
   selectedCategoryId?: string;

@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, ReactNode, useEffect } from
 import { Todo, TodoCreate, TodoUpdate } from '../types';
 import { apiClient } from '../lib/api';
 import { getStatusFromTodo } from '../lib/data-transformers';
+import { getErrorMessage } from '../lib/error-utils';
 
 interface TodoContextType {
   todos: Todo[];
@@ -40,7 +41,8 @@ export const TodoProvider: React.FC<TodoProviderProps> = ({ children }) => {
       const response = await apiClient.getTodos(status, priority, categoryId, limit, offset);
       setTodos(response);
     } catch (err: any) {
-      setError(err.message || 'Failed to fetch todos');
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage || 'Failed to fetch todos');
     } finally {
       setLoading(false);
     }
@@ -54,7 +56,8 @@ export const TodoProvider: React.FC<TodoProviderProps> = ({ children }) => {
       const newTodo = await apiClient.createTodo(todo);
       setTodos(prev => [newTodo, ...prev]);
     } catch (err: any) {
-      setError(err.message || 'Failed to add todo');
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage || 'Failed to add todo');
     } finally {
       setLoading(false);
     }
@@ -68,7 +71,8 @@ export const TodoProvider: React.FC<TodoProviderProps> = ({ children }) => {
       const updatedTodo = await apiClient.updateTodo(id, todo);
       setTodos(prev => prev.map(t => t.id === id ? updatedTodo : t));
     } catch (err: any) {
-      setError(err.message || 'Failed to update todo');
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage || 'Failed to update todo');
     } finally {
       setLoading(false);
     }
@@ -82,7 +86,8 @@ export const TodoProvider: React.FC<TodoProviderProps> = ({ children }) => {
       await apiClient.deleteTodo(id);
       setTodos(prev => prev.filter(t => t.id !== id));
     } catch (err: any) {
-      setError(err.message || 'Failed to delete todo');
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage || 'Failed to delete todo');
     } finally {
       setLoading(false);
     }

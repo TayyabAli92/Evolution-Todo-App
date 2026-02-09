@@ -215,9 +215,9 @@ export default function HomePage() {
                       <div className={`absolute -inset-0.5 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition duration-500 ${
                         todo.is_completed
                           ? 'bg-gradient-to-r from-green-500 to-emerald-500'
-                          : todo.priority === 'high'
+                          : todo.priority === 'High'
                             ? 'bg-gradient-to-r from-red-500 via-pink-500 to-orange-500'
-                            : todo.priority === 'medium'
+                            : todo.priority === 'Medium'
                               ? 'bg-gradient-to-r from-yellow-500 to-orange-500'
                               : 'bg-gradient-to-r from-cyan-500 to-blue-500'
                       } animate-tilt`}></div>
@@ -226,9 +226,9 @@ export default function HomePage() {
                       <div className={`relative rounded-2xl p-6 backdrop-blur-xl border-2 transition-all duration-500 group-hover:scale-105 ${
                         todo.is_completed
                           ? 'bg-slate-900/50 border-green-500/50'
-                          : todo.priority === 'high'
+                          : todo.priority === 'High'
                             ? 'bg-slate-900/50 border-red-500/50'
-                            : todo.priority === 'medium'
+                            : todo.priority === 'Medium'
                               ? 'bg-slate-900/50 border-yellow-500/50'
                               : 'bg-slate-900/50 border-cyan-500/50'
                       }`}>
@@ -258,9 +258,9 @@ export default function HomePage() {
                             <h3 className={`font-bold text-lg mb-3 transition-all duration-300 ${
                               todo.is_completed
                                 ? 'text-gray-400 line-through'
-                                : todo.priority === 'high'
+                                : todo.priority === 'High'
                                   ? 'text-red-400'
-                                  : todo.priority === 'medium'
+                                  : todo.priority === 'Medium'
                                     ? 'text-yellow-400'
                                     : 'text-cyan-400'
                             }`} style={{
@@ -274,15 +274,15 @@ export default function HomePage() {
                             <div className="flex flex-wrap items-center gap-3">
                               {/* Priority Badge */}
                               <span className={`relative px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider ${
-                                todo.priority === 'high' 
+                                todo.priority === 'High'
                                   ? 'bg-red-500/20 text-red-400 border border-red-500/50' :
-                                todo.priority === 'medium' 
+                                todo.priority === 'Medium'
                                   ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/50' :
                                   'bg-green-500/20 text-green-400 border border-green-500/50'
                               }`} style={{
-                                boxShadow: todo.priority === 'high' 
-                                  ? '0 0 15px rgba(239, 68, 68, 0.4)' 
-                                  : todo.priority === 'medium'
+                                boxShadow: todo.priority === 'High'
+                                  ? '0 0 15px rgba(239, 68, 68, 0.4)'
+                                  : todo.priority === 'Medium'
                                     ? '0 0 15px rgba(234, 179, 8, 0.4)'
                                     : '0 0 15px rgba(34, 197, 94, 0.4)'
                               }}>

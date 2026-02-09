@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { apiClient } from "@/lib/api-client";
 import { TaskRead, TaskUpdate } from "@/types/task";
+import { getErrorMessage } from "@/lib/error-utils";
 
 interface TaskEditFormProps {
   task: TaskRead;
@@ -46,7 +47,8 @@ export default function TaskEditForm({ task, onClose, onSave }: TaskEditFormProp
       onSave();
     } catch (err) {
       console.error("Failed to update task:", err);
-      setError("Failed to update task. Please try again.");
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage || "Failed to update task. Please try again.");
     } finally {
       setSubmitting(false);
     }

@@ -5,8 +5,8 @@ interface BackendTodo {
   id: string;
   title: string;
   description?: string;
-  is_completed: boolean;
-  priority: 'low' | 'medium' | 'high';
+  completed: boolean;
+  priority: 'High' | 'Medium' | 'Low'; // Capitalized to match backend
   due_date?: string;
   category_id?: string;
   user_id: string;
@@ -16,12 +16,13 @@ interface BackendTodo {
 
 /**
  * Transform backend Todo response to frontend Todo interface
- * Adds the 'status' property based on 'is_completed' value
+ * Adds the 'status' property based on 'completed' value
  */
 export const transformBackendTodoToFrontend = (backendTodo: BackendTodo): Todo => {
   return {
     ...backendTodo,
-    status: backendTodo.is_completed ? 'completed' : 'pending'
+    is_completed: backendTodo.completed,
+    status: backendTodo.completed ? 'completed' : 'pending'
   };
 };
 
@@ -36,14 +37,14 @@ export const transformBackendTodosToFrontend = (backendTodos: BackendTodo[]): To
  * Transform frontend TodoCreate to backend expected format
  */
 export const transformFrontendTodoCreateToBackend = (frontendTodo: TodoCreate): Omit<BackendTodo, 'id' | 'user_id' | 'created_at' | 'updated_at'> => {
-  // Use the provided status to determine is_completed, or fall back to existing is_completed
+  // Use the provided status to determine completed, or fall back to existing is_completed
   const isCompleted = frontendTodo.status === 'completed' || frontendTodo.is_completed;
 
   return {
     title: frontendTodo.title,
     description: frontendTodo.description,
-    is_completed: Boolean(isCompleted),
-    priority: frontendTodo.priority || 'medium',
+    completed: Boolean(isCompleted),
+    priority: frontendTodo.priority || 'Medium', // Default to capitalized Medium
     due_date: frontendTodo.due_date,
     category_id: frontendTodo.category_id,
   };
@@ -53,13 +54,13 @@ export const transformFrontendTodoCreateToBackend = (frontendTodo: TodoCreate): 
  * Transform frontend TodoUpdate to backend expected format
  */
 export const transformFrontendTodoUpdateToBackend = (frontendTodo: TodoUpdate): Partial<Omit<BackendTodo, 'id' | 'user_id' | 'created_at' | 'updated_at'>> => {
-  // Use the provided status to determine is_completed, or fall back to existing is_completed
+  // Use the provided status to determine completed, or fall back to existing is_completed
   const isCompleted = frontendTodo.status === 'completed' || frontendTodo.is_completed;
 
   return {
     title: frontendTodo.title,
     description: frontendTodo.description,
-    is_completed: isCompleted !== undefined ? Boolean(isCompleted) : undefined,
+    completed: isCompleted !== undefined ? Boolean(isCompleted) : undefined,
     priority: frontendTodo.priority,
     due_date: frontendTodo.due_date,
     category_id: frontendTodo.category_id,

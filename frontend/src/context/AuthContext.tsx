@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode, useMemo } from 'react';
 import { User } from '../types';
 import { authUtils } from '../lib/auth';
+import { ensureError, getErrorMessage } from '../lib/error-utils';
 
 interface AuthContextType {
   user: User | null;
@@ -79,7 +80,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const currentUser = await authUtils.getCurrentUser();
       setUser(currentUser);
     } catch (error) {
-      throw error;
+      // Ensure we throw a proper Error object with a string message
+      throw ensureError(error);
     } finally {
       setLoading(false);
     }
@@ -105,7 +107,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const currentUser = await authUtils.getCurrentUser();
       setUser(currentUser);
     } catch (error) {
-      throw error;
+      // Ensure we throw a proper Error object with a string message
+      throw ensureError(error);
     } finally {
       setLoading(false);
     }

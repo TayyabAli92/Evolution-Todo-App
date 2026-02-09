@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { apiClient } from "@/lib/api-client";
 import { TaskCreate } from "@/types/task";
+import { getErrorMessage } from "@/lib/error-utils";
 
 interface TaskCreateFormProps {}
 
@@ -56,7 +57,8 @@ export default function TaskCreateForm({}: TaskCreateFormProps) {
       window.location.reload(); // Simple refresh for now
     } catch (err) {
       console.error("Failed to create task:", err);
-      setError("Failed to create task. Please try again.");
+      const errorMessage = getErrorMessage(err);
+      setError(errorMessage || "Failed to create task. Please try again.");
     } finally {
       setSubmitting(false);
     }

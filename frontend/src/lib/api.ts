@@ -12,6 +12,11 @@ class ApiClient {
     this.baseUrl = API_BASE_URL;
   }
 
+  // Public getter for baseUrl
+  public getBaseUrl(): string {
+    return this.baseUrl;
+  }
+
   // Helper method to check if token is expired
   private isTokenExpired(token: string): boolean {
     try {
@@ -126,7 +131,7 @@ class ApiClient {
   }
 
   // Helper method to create fetch requests with timeout
-  private async fetchWithTimeout(input: RequestInfo, init?: RequestInit, timeout: number = 10000): Promise<Response> {
+  public async fetchWithTimeout(input: RequestInfo, init?: RequestInit, timeout: number = 30000): Promise<Response> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => {
       // Only abort if the signal hasn't been aborted already
@@ -213,7 +218,7 @@ class ApiClient {
         }
       }
 
-      let errorData;
+      let errorData: any;
       let responseClone = response.clone(); // Clone the response for potential reuse
 
       try {
@@ -528,55 +533,55 @@ class ApiClient {
     params.append('limit', limit.toString());
 
     const queryString = params.toString();
-    const url = `${this.baseUrl}/api/v1/todos${queryString ? `?${queryString}` : ''}`;
+    const url = `${this.baseUrl}/api/v1/tasks${queryString ? `?${queryString}` : ''}`;
 
     const response = await this.fetchWithTimeout(url, {
       method: 'GET',
       headers: await this.getHeadersWithAuth(),
-    }, 10000); // 10 second timeout
+    }, 30000); // 30 second timeout
     return this.handleResponse<Task[]>(response);
   }
 
   async createTodoItem(todoItemData: TaskCreate): Promise<Task> {
-    const response = await this.fetchWithTimeout(`${this.baseUrl}/api/v1/todos`, {
+    const response = await this.fetchWithTimeout(`${this.baseUrl}/api/v1/tasks`, {
       method: 'POST',
       headers: await this.getHeadersWithAuth(),
       body: JSON.stringify(todoItemData),
-    }, 10000); // 10 second timeout
+    }, 30000); // 30 second timeout
     return this.handleResponse<Task>(response);
   }
 
   async updateTodoItem(id: string, todoItemData: TaskUpdate): Promise<Task> {
-    const response = await this.fetchWithTimeout(`${this.baseUrl}/api/v1/todos/${id}`, {
+    const response = await this.fetchWithTimeout(`${this.baseUrl}/api/v1/tasks/${id}`, {
       method: 'PUT',
       headers: await this.getHeadersWithAuth(),
       body: JSON.stringify(todoItemData),
-    }, 10000); // 10 second timeout
+    }, 30000); // 30 second timeout
     return this.handleResponse<Task>(response);
   }
 
   async deleteTodoItem(id: string): Promise<void> {
-    const response = await this.fetchWithTimeout(`${this.baseUrl}/api/v1/todos/${id}`, {
+    const response = await this.fetchWithTimeout(`${this.baseUrl}/api/v1/tasks/${id}`, {
       method: 'DELETE',
       headers: await this.getHeadersWithAuth(),
-    }, 10000); // 10 second timeout
+    }, 30000); // 30 second timeout
     await this.handleResponse<null>(response);
   }
 
   async getTodoItemById(id: string): Promise<Task> {
-    const response = await this.fetchWithTimeout(`${this.baseUrl}/api/v1/todos/${id}`, {
+    const response = await this.fetchWithTimeout(`${this.baseUrl}/api/v1/tasks/${id}`, {
       method: 'GET',
       headers: await this.getHeadersWithAuth(),
-    }, 10000); // 10 second timeout
+    }, 30000); // 30 second timeout
     return this.handleResponse<Task>(response);
   }
 
   async markTodoItemComplete(id: string, isCompleted: boolean = true): Promise<Task> {
-    const response = await this.fetchWithTimeout(`${this.baseUrl}/api/v1/todos/${id}/complete`, {
+    const response = await this.fetchWithTimeout(`${this.baseUrl}/api/v1/tasks/${id}/toggle`, {
       method: 'PATCH',
       headers: await this.getHeadersWithAuth(),
-      body: JSON.stringify({ is_completed: isCompleted }),
-    }, 10000); // 10 second timeout
+      body: JSON.stringify({ completed: isCompleted }),
+    }, 30000); // 30 second timeout
     return this.handleResponse<Task>(response);
   }
 
@@ -637,7 +642,7 @@ export const apiClient = new ApiClient();
 export const checkBackendHealth = async (): Promise<{ healthy: boolean; error?: string }> => {
   try {
     // Use the API client's fetchWithTimeout method for consistent error handling and timeouts
-    const response = await apiClient.fetchWithTimeout(`${apiClient['baseUrl']}/health`, {
+    const response = await apiClient.fetchWithTimeout(`${apiClient.getBaseUrl()}/health`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
