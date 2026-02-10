@@ -38,7 +38,7 @@ export const TodoProvider: React.FC<TodoProviderProps> = ({ children }) => {
     setError(null);
 
     try {
-      const response = await apiClient.getTodos(status, priority, categoryId, limit, offset);
+      const response = await apiClient.getTodos(offset, limit);
       setTodos(response);
     } catch (err: any) {
       const errorMessage = getErrorMessage(err);

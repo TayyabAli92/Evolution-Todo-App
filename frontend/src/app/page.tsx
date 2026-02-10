@@ -4,11 +4,11 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { apiClient } from '@/lib/api';
-import { Task } from '@/types';
+import { Task, Todo } from '@/types';
 
 export default function HomePage() {
   const { isAuthenticated } = useAuth();
-  const [todos, setTodos] = useState<Task[]>([]);
+  const [todos, setTodos] = useState<Todo[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export default function HomePage() {
         try {
           const tasks = await apiClient.getTodos(0, 5);
           const sortedTodos = [...tasks].sort((a, b) => {
-            const priorityOrder = { high: 3, medium: 2, low: 1 };
+            const priorityOrder = { High: 3, Medium: 2, Low: 1 };
             if (priorityOrder[b.priority] !== priorityOrder[a.priority]) {
               return priorityOrder[b.priority] - priorityOrder[a.priority];
             }

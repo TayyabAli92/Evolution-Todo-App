@@ -9,12 +9,12 @@ const TodoPage: React.FC = () => {
   const [todoItems, setTodoItems] = useState<Task[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [creating, setCreating] = useState<boolean>(false);
-  const [updating, setUpdating] = useState<{[key: string]: boolean}>({});
-  const [deleting, setDeleting] = useState<{[key: string]: boolean}>({});
+  const [updating, setUpdating] = useState<{[key: number]: boolean}>({});
+  const [deleting, setDeleting] = useState<{[key: number]: boolean}>({});
   const [error, setError] = useState<string | null>(null);
   const [newTodoTitle, setNewTodoTitle] = useState<string>('');
   const [newTodoDescription, setNewTodoDescription] = useState<string>('');
-  const [newTodoPriority, setNewTodoPriority] = useState<'low' | 'medium' | 'high'>('medium');
+  const [newTodoPriority, setNewTodoPriority] = useState<'Low' | 'Medium' | 'High'>('Medium');
   const [formErrors, setFormErrors] = useState({
     title: '',
   });
@@ -59,14 +59,14 @@ const TodoPage: React.FC = () => {
       const newTodo = await apiClient.createTodoItem({
         title: newTodoTitle,
         description: newTodoDescription,
-        is_completed: false,
+        completed: false,
         priority: newTodoPriority
       });
 
       setTodoItems([newTodo, ...todoItems]);
       setNewTodoTitle('');
       setNewTodoDescription('');
-      setNewTodoPriority('medium'); // Reset to default
+      setNewTodoPriority('Medium'); // Reset to default
       setFormErrors({ title: '' }); // Clear form errors
     } catch (err: any) {
       setError(err.message || 'Failed to create todo item');
@@ -75,10 +75,10 @@ const TodoPage: React.FC = () => {
     }
   };
 
-  const handleToggleComplete = async (id: string, currentStatus: boolean) => {
+  const handleToggleComplete = async (id: number, currentStatus: boolean) => {
     setUpdating(prev => ({ ...prev, [id]: true }));
     try {
-      const updatedTodo = await apiClient.markTodoItemComplete(id, !currentStatus);
+      const updatedTodo = await apiClient.markTodoItemComplete(String(id), !currentStatus);
 
       setTodoItems(todoItems.map(item =>
         item.id === id ? updatedTodo : item
@@ -94,10 +94,10 @@ const TodoPage: React.FC = () => {
     }
   };
 
-  const handleDeleteTodo = async (id: string) => {
+  const handleDeleteTodo = async (id: number) => {
     setDeleting(prev => ({ ...prev, [id]: true }));
     try {
-      await apiClient.deleteTodoItem(id);
+      await apiClient.deleteTodoItem(String(id));
       setTodoItems(todoItems.filter(item => item.id !== id));
     } catch (err: any) {
       setError(err.message || 'Failed to delete todo item');
@@ -172,12 +172,12 @@ const TodoPage: React.FC = () => {
                 <select
                   id="priority"
                   value={newTodoPriority}
-                  onChange={(e) => setNewTodoPriority(e.target.value as 'low' | 'medium' | 'high')}
+                  onChange={(e) => setNewTodoPriority(e.target.value as 'Low' | 'Medium' | 'High')}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200"
                 >
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
                 </select>
               </div>
             </div>
@@ -239,10 +239,10 @@ const TodoPage: React.FC = () => {
                     todoItem={item}
                     onToggleComplete={handleToggleComplete}
                     onDelete={handleDeleteTodo}
-                    onUpdate={async (id: string, updatedData: any) => {
+                    onUpdate={async (id: number, updatedData: any) => {
                       setUpdating(prev => ({ ...prev, [id]: true }));
                       try {
-                        const updatedTodo = await apiClient.updateTodoItem(id, updatedData);
+                        const updatedTodo = await apiClient.updateTodoItem(String(id), updatedData);
                         setTodoItems(todoItems.map(todo =>
                           todo.id === id ? updatedTodo : todo
                         ));

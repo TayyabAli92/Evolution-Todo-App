@@ -99,8 +99,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const response = await authUtils.register({
         email,
         password,
-        first_name: firstName || null,
-        last_name: lastName || null
+        confirmPassword: password,
+        first_name: firstName || undefined,
+        last_name: lastName || undefined
       });
 
       // Get the current user after successful registration to ensure we have complete user data

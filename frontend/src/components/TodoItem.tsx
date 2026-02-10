@@ -5,9 +5,9 @@ import { Task } from '../types';
 
 interface TodoItemProps {
   todoItem: Task;
-  onToggleComplete: (id: string, currentStatus: boolean) => void;
-  onDelete: (id: string) => void;
-  onUpdate: (id: string, updatedData: any) => void;
+  onToggleComplete: (id: number, currentStatus: boolean) => void;
+  onDelete: (id: number) => void;
+  onUpdate: (id: number, updatedData: any) => void;
   updating?: boolean;
   deleting?: boolean;
 }
@@ -23,7 +23,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todoItem, onToggleComplete, onDelet
   });
 
   const handleToggleComplete = () => {
-    onToggleComplete(todoItem.id, todoItem.is_completed);
+    onToggleComplete(todoItem.id, todoItem.completed);
   };
 
   const handleDeleteClick = () => {
@@ -84,7 +84,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todoItem, onToggleComplete, onDelet
   return (
     <li
       className={`flex items-center justify-between p-5 border rounded-xl transition-all duration-300 ${
-        todoItem.is_completed
+        todoItem.completed
           ? 'bg-gradient-to-r from-green-50 to-emerald-50 border-green-200 shadow-sm hover:shadow-md'
           : 'bg-white border-gray-200 shadow-sm hover:shadow-md'
       }`}
@@ -125,12 +125,12 @@ const TodoItem: React.FC<TodoItemProps> = ({ todoItem, onToggleComplete, onDelet
           <div className="flex items-center gap-3 mb-4">
             <select
               value={editPriority}
-              onChange={(e) => setEditPriority(e.target.value)}
+              onChange={(e) => setEditPriority(e.target.value as 'Low' | 'Medium' | 'High')}
               className="text-sm border border-gray-300 rounded-lg px-3 py-1.5"
             >
-              <option value="low">Low</option>
-              <option value="medium">Medium</option>
-              <option value="high">High</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
             </select>
           </div>
           <div className="flex gap-3">
@@ -154,7 +154,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todoItem, onToggleComplete, onDelet
             <div className="flex items-center">
               <input
                 type="checkbox"
-                checked={todoItem.is_completed}
+                checked={todoItem.completed}
                 onChange={handleToggleComplete}
                 disabled={updating}
                 className={`h-5 w-5 rounded focus:ring-indigo-500 cursor-pointer ${
@@ -171,7 +171,7 @@ const TodoItem: React.FC<TodoItemProps> = ({ todoItem, onToggleComplete, onDelet
               )}
             </div>
             <div className="ml-4 flex-1 min-w-0">
-              <h3 className={`font-medium text-lg ${todoItem.is_completed ? 'line-through text-gray-500' : 'text-gray-900'}`}>
+              <h3 className={`font-medium text-lg ${todoItem.completed ? 'line-through text-gray-500' : 'text-gray-900'}`}>
                 {todoItem.title}
               </h3>
               {todoItem.description && (
@@ -179,8 +179,8 @@ const TodoItem: React.FC<TodoItemProps> = ({ todoItem, onToggleComplete, onDelet
               )}
               <div className="flex flex-wrap items-center gap-3 mt-2.5">
                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                  todoItem.priority === 'high' ? 'bg-red-100 text-red-800' :
-                  todoItem.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                  todoItem.priority === 'High' ? 'bg-red-100 text-red-800' :
+                  todoItem.priority === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
                   'bg-green-100 text-green-800'
                 }`}>
                   {todoItem.priority.charAt(0).toUpperCase() + todoItem.priority.slice(1)} priority

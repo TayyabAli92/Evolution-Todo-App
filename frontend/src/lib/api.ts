@@ -585,22 +585,38 @@ class ApiClient {
     return this.handleResponse<Task>(response);
   }
 
+  // Helper function to transform Task to Todo
+  private transformTaskToTodo(task: Task): Todo {
+    return {
+      id: task.id.toString(),
+      title: task.title,
+      description: task.description,
+      is_completed: task.completed,
+      status: task.completed ? 'completed' : 'pending',
+      priority: task.priority,
+      due_date: task.due_date,
+      user_id: task.owner_id.toString(),
+      created_at: task.created_at,
+      updated_at: task.updated_at,
+    };
+  }
+
   // Todo methods (alias to Task methods for backward compatibility)
   async getTodos(skip: number = 0, limit: number = 100): Promise<Todo[]> {
-    const backendTodos = await this.getTodoItems(skip, limit);
-    return transformBackendTodosToFrontend(backendTodos);
+    const tasks = await this.getTodoItems(skip, limit);
+    return tasks.map(task => this.transformTaskToTodo(task));
   }
 
   async createTodo(todoData: TodoCreate): Promise<Todo> {
     const backendData = transformFrontendTodoCreateToBackend(todoData);
-    const backendTodo = await this.createTodoItem(backendData);
-    return transformBackendTodoToFrontend(backendTodo);
+    const task = await this.createTodoItem(backendData);
+    return this.transformTaskToTodo(task);
   }
 
   async updateTodo(id: string, todoData: TodoUpdate): Promise<Todo> {
     const backendData = transformFrontendTodoUpdateToBackend(todoData);
-    const backendTodo = await this.updateTodoItem(id, backendData);
-    return transformBackendTodoToFrontend(backendTodo);
+    const task = await this.updateTodoItem(id, backendData);
+    return this.transformTaskToTodo(task);
   }
 
   async deleteTodo(id: string): Promise<void> {
@@ -608,13 +624,13 @@ class ApiClient {
   }
 
   async getTodoById(id: string): Promise<Todo> {
-    const backendTodo = await this.getTodoItemById(id);
-    return transformBackendTodoToFrontend(backendTodo);
+    const task = await this.getTodoItemById(id);
+    return this.transformTaskToTodo(task);
   }
 
   async markTodoComplete(id: string, isCompleted: boolean = true): Promise<Todo> {
-    const backendTodo = await this.markTodoItemComplete(id, isCompleted);
-    return transformBackendTodoToFrontend(backendTodo);
+    const task = await this.markTodoItemComplete(id, isCompleted);
+    return this.transformTaskToTodo(task);
   }
 
   // Task methods (alias to TodoItem methods for dashboard usage)

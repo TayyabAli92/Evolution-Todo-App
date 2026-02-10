@@ -22,7 +22,6 @@ const EditTaskModal: React.FC<EditTaskModalProps> = ({
   const [description, setDescription] = useState(task.description || '');
   const [priority, setPriority] = useState<'Low' | 'Medium' | 'High'>(task.priority as 'Low' | 'Medium' | 'High');
   const [dueDate, setDueDate] = useState(task.due_date || '');
-  const [categoryId, setCategoryId] = useState(task.category_id || '');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!isOpen) return null;
@@ -40,7 +39,6 @@ const EditTaskModal: React.FC<EditTaskModalProps> = ({
         description,
         priority,
         due_date: dueDate,
-        category_id: categoryId,
         updated_at: new Date().toISOString()
       };
 
@@ -99,39 +97,20 @@ const EditTaskModal: React.FC<EditTaskModalProps> = ({
               ></textarea>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="edit-priority" className="block text-sm font-bold text-yellow-300 mb-2 font-mono">
-                  PRIORITY
-                </label>
-                <select
-                  id="edit-priority"
-                  value={priority}
-                  onChange={(e) => setPriority(e.target.value as 'Low' | 'Medium' | 'High')}
-                  className="w-full px-4 py-3 border-2 text-yellow-300 border-yellow-500/50 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all duration-300 bg-gray-800 font-mono shadow-[0_0_10px_rgba(234,179,8,0.2)]"
-                >
-                  <option value="Low">LOW</option>
-                  <option value="Medium">MEDIUM</option>
-                  <option value="High">HIGH</option>
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="edit-category" className="block text-sm font-bold text-yellow-300 mb-2 font-mono">
-                  CATEGORY
-                </label>
-                <select
-                  id="edit-category"
-                  value={categoryId}
-                  onChange={(e) => setCategoryId(e.target.value)}
-                  className="w-full px-4 py-3 border-2 text-yellow-300 border-yellow-500/50 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all duration-300 bg-gray-800 font-mono shadow-[0_0_10px_rgba(234,179,8,0.2)]"
-                >
-                  <option value="">None</option>
-                  {categories.map(category => (
-                    <option key={category.id} value={category.id}>{category.name}</option>
-                  ))}
-                </select>
-              </div>
+            <div>
+              <label htmlFor="edit-priority" className="block text-sm font-bold text-yellow-300 mb-2 font-mono">
+                PRIORITY
+              </label>
+              <select
+                id="edit-priority"
+                value={priority}
+                onChange={(e) => setPriority(e.target.value as 'Low' | 'Medium' | 'High')}
+                className="w-full px-4 py-3 border-2 text-yellow-300 border-yellow-500/50 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all duration-300 bg-gray-800 font-mono shadow-[0_0_10px_rgba(234,179,8,0.2)]"
+              >
+                <option value="Low">LOW</option>
+                <option value="Medium">MEDIUM</option>
+                <option value="High">HIGH</option>
+              </select>
             </div>
 
             <div>
