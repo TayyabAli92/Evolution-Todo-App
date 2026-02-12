@@ -255,9 +255,9 @@ export default function DashboardPage() {
                     onChange={(e) => handleInputChange(e, 'new')}
                     className="w-full p-3 rounded border border-gray-600 bg-gray-700"
                   >
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
                   </select>
                 </div>
 
@@ -424,9 +424,9 @@ export default function DashboardPage() {
                     onChange={(e) => handleInputChange(e, 'edit')}
                     className="w-full p-3 rounded border border-gray-600 bg-gray-700"
                   >
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
                   </select>
                 </div>
 

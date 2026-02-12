@@ -2,7 +2,7 @@ export interface TaskBase {
   title: string;
   description?: string;
   is_complete: boolean;
-  priority?: string; // low, medium, high
+  priority?: 'High' | 'Medium' | 'Low'; // Capitalized to match backend
   category_id?: string;
   due_at?: string; // ISO date string
   recurrence_rule?: string;
@@ -23,7 +23,7 @@ export interface TaskUpdate {
   title?: string;
   description?: string;
   is_complete?: boolean;
-  priority?: string;
+  priority?: 'High' | 'Medium' | 'Low'; // Capitalized to match backend
   category_id?: string;
   due_at?: string;
   recurrence_rule?: string;

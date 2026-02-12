@@ -3,12 +3,18 @@ from app.config import settings
 from typing import Generator
 
 
+# Optimized engine configuration for better performance
 engine = create_engine(
     settings.DATABASE_URL,
-    echo=True,
-    pool_pre_ping=True,
-    pool_size=5,
-    max_overflow=10
+    echo=False,  # Disable SQL logging for performance
+    pool_pre_ping=True,  # Verify connections before using
+    pool_size=10,  # Increased from 5
+    max_overflow=20,  # Increased from 10
+    pool_recycle=3600,  # Recycle connections after 1 hour
+    connect_args={
+        "connect_timeout": 10  # 10 second connection timeout
+        # Note: statement_timeout not supported by Neon pooled connections
+    }
 )
 
 

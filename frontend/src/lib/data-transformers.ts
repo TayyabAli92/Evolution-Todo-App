@@ -46,7 +46,7 @@ export const transformFrontendTodoCreateToBackend = (frontendTodo: TodoCreate): 
     completed: Boolean(isCompleted),
     priority: frontendTodo.priority || 'Medium', // Default to capitalized Medium
     due_date: frontendTodo.due_date,
-    category_id: frontendTodo.category_id,
+    // Note: category_id is not supported by backend Task model
   };
 };
 
@@ -57,14 +57,16 @@ export const transformFrontendTodoUpdateToBackend = (frontendTodo: TodoUpdate): 
   // Use the provided status to determine completed, or fall back to existing is_completed
   const isCompleted = frontendTodo.status === 'completed' || frontendTodo.is_completed;
 
-  return {
-    title: frontendTodo.title,
-    description: frontendTodo.description,
-    completed: isCompleted !== undefined ? Boolean(isCompleted) : undefined,
-    priority: frontendTodo.priority,
-    due_date: frontendTodo.due_date,
-    category_id: frontendTodo.category_id,
-  };
+  const updateData: any = {};
+
+  if (frontendTodo.title !== undefined) updateData.title = frontendTodo.title;
+  if (frontendTodo.description !== undefined) updateData.description = frontendTodo.description;
+  if (isCompleted !== undefined) updateData.completed = Boolean(isCompleted);
+  if (frontendTodo.priority !== undefined) updateData.priority = frontendTodo.priority;
+  if (frontendTodo.due_date !== undefined) updateData.due_date = frontendTodo.due_date;
+  // Note: category_id is not supported by backend Task model, so we don't send it
+
+  return updateData;
 };
 
 /**

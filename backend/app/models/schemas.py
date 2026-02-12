@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 from typing import Optional, List
 from datetime import datetime
 from app.models.models import PriorityEnum
@@ -38,19 +38,54 @@ class TaskCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     description: Optional[str] = Field(default=None, max_length=1000)
     due_date: Optional[datetime] = None
-    priority: PriorityEnum = PriorityEnum.MEDIUM
+    priority: Optional[str] = "Medium"
     tags: Optional[List[str]] = None
     recursion_pattern: Optional[str] = Field(default=None, max_length=100)
+    completed: Optional[bool] = False
+
+    @field_validator('priority')
+    @classmethod
+    def validate_priority(cls, v):
+        """Normalize and validate priority"""
+        if v is None:
+            return PriorityEnum.MEDIUM
+        if isinstance(v, PriorityEnum):
+            return v
+        if isinstance(v, str):
+            # Capitalize first letter to match enum values
+            normalized = v.capitalize()
+            try:
+                return PriorityEnum(normalized)
+            except ValueError:
+                raise ValueError(f"Priority must be one of: High, Medium, Low (case-insensitive)")
+        return PriorityEnum.MEDIUM
 
 
 class TaskUpdate(BaseModel):
     title: Optional[str] = Field(default=None, min_length=1, max_length=200)
     description: Optional[str] = Field(default=None, max_length=1000)
     due_date: Optional[datetime] = None
-    priority: Optional[PriorityEnum] = None
+    priority: Optional[str] = None
     tags: Optional[List[str]] = None
     recursion_pattern: Optional[str] = Field(default=None, max_length=100)
     completed: Optional[bool] = None
+
+    @field_validator('priority')
+    @classmethod
+    def validate_priority(cls, v):
+        """Normalize and validate priority"""
+        if v is None:
+            return None
+        if isinstance(v, PriorityEnum):
+            return v
+        if isinstance(v, str):
+            # Capitalize first letter to match enum values
+            normalized = v.capitalize()
+            try:
+                return PriorityEnum(normalized)
+            except ValueError:
+                raise ValueError(f"Priority must be one of: High, Medium, Low (case-insensitive)")
+        return v
 
 
 class TaskResponse(BaseModel):

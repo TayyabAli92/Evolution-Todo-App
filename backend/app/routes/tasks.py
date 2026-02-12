@@ -6,6 +6,7 @@ from app.database import get_session
 from app.models import Task, User
 from app.models.schemas import TaskCreate, TaskUpdate, TaskResponse, MessageResponse
 from app.auth import get_current_user
+from app.models.models import PriorityEnum
 
 
 router = APIRouter(prefix="/tasks", tags=["Tasks"])
@@ -32,29 +33,50 @@ async def create_task(
     session: Session = Depends(get_session)
 ):
     """Create a new task for the authenticated user."""
-    tags_str = tags_to_string(task_data.tags)
+    try:
+        print(f"[DEBUG] Creating task with data: {task_data.model_dump()}")
 
-    new_task = Task(
-        user_id=current_user.id,
-        title=task_data.title,
-        description=task_data.description,
-        due_date=task_data.due_date,
-        priority=task_data.priority,
-        tags=tags_str,
-        recursion_pattern=task_data.recursion_pattern,
-        completed=False,
-        created_at=datetime.now(timezone.utc),
-        updated_at=datetime.now(timezone.utc)
-    )
+        tags_str = tags_to_string(task_data.tags)
 
-    session.add(new_task)
-    session.commit()
-    session.refresh(new_task)
+        new_task = Task(
+            user_id=current_user.id,
+            title=task_data.title,
+            description=task_data.description,
+            due_date=task_data.due_date,
+            priority=task_data.priority or PriorityEnum.MEDIUM,
+            tags=tags_str,
+            recursion_pattern=task_data.recursion_pattern,
+            completed=task_data.completed or False,
+            created_at=datetime.now(timezone.utc),
+            updated_at=datetime.now(timezone.utc)
+        )
 
-    response_data = TaskResponse.model_validate(new_task)
-    response_data.tags = string_to_tags(new_task.tags)
+        session.add(new_task)
+        session.commit()
+        session.refresh(new_task)
 
-    return response_data
+        # Convert task to dict with tags as list for response
+        task_dict = {
+            "id": new_task.id,
+            "user_id": new_task.user_id,
+            "title": new_task.title,
+            "description": new_task.description,
+            "due_date": new_task.due_date,
+            "priority": new_task.priority,
+            "tags": string_to_tags(new_task.tags),
+            "recursion_pattern": new_task.recursion_pattern,
+            "completed": new_task.completed,
+            "created_at": new_task.created_at,
+            "updated_at": new_task.updated_at
+        }
+
+        return TaskResponse.model_validate(task_dict)
+    except Exception as e:
+        print(f"[ERROR] Task creation failed: {str(e)}")
+        print(f"[ERROR] Error type: {type(e).__name__}")
+        import traceback
+        traceback.print_exc()
+        raise
 
 
 @router.get("/", response_model=List[TaskResponse])
@@ -79,9 +101,20 @@ async def get_tasks(
 
     response_tasks = []
     for task in tasks:
-        task_response = TaskResponse.model_validate(task)
-        task_response.tags = string_to_tags(task.tags)
-        response_tasks.append(task_response)
+        task_dict = {
+            "id": task.id,
+            "user_id": task.user_id,
+            "title": task.title,
+            "description": task.description,
+            "due_date": task.due_date,
+            "priority": task.priority,
+            "tags": string_to_tags(task.tags),
+            "recursion_pattern": task.recursion_pattern,
+            "completed": task.completed,
+            "created_at": task.created_at,
+            "updated_at": task.updated_at
+        }
+        response_tasks.append(TaskResponse.model_validate(task_dict))
 
     return response_tasks
 
@@ -102,10 +135,22 @@ async def get_task(
             detail="Task not found"
         )
 
-    task_response = TaskResponse.model_validate(task)
-    task_response.tags = string_to_tags(task.tags)
+    # Convert task to dict with tags as list for response
+    task_dict = {
+        "id": task.id,
+        "user_id": task.user_id,
+        "title": task.title,
+        "description": task.description,
+        "due_date": task.due_date,
+        "priority": task.priority,
+        "tags": string_to_tags(task.tags),
+        "recursion_pattern": task.recursion_pattern,
+        "completed": task.completed,
+        "created_at": task.created_at,
+        "updated_at": task.updated_at
+    }
 
-    return task_response
+    return TaskResponse.model_validate(task_dict)
 
 
 @router.put("/{task_id}", response_model=TaskResponse)
@@ -127,22 +172,40 @@ async def update_task(
 
     update_data = task_data.model_dump(exclude_unset=True)
 
-    if "tags" in update_data and update_data["tags"] is not None:
-        update_data["tags"] = tags_to_string(update_data["tags"])
+    # Convert tags list to string for database storage
+    if "tags" in update_data:
+        if update_data["tags"] is not None:
+            update_data["tags"] = tags_to_string(update_data["tags"])
+        else:
+            update_data["tags"] = None
 
+    # Apply updates to task
     for key, value in update_data.items():
         setattr(task, key, value)
 
+    # Update timestamp
     task.updated_at = datetime.now(timezone.utc)
 
     session.add(task)
     session.commit()
     session.refresh(task)
 
-    task_response = TaskResponse.model_validate(task)
-    task_response.tags = string_to_tags(task.tags)
+    # Convert task to dict, then convert tags string to list for response
+    task_dict = {
+        "id": task.id,
+        "user_id": task.user_id,
+        "title": task.title,
+        "description": task.description,
+        "due_date": task.due_date,
+        "priority": task.priority,
+        "tags": string_to_tags(task.tags),
+        "recursion_pattern": task.recursion_pattern,
+        "completed": task.completed,
+        "created_at": task.created_at,
+        "updated_at": task.updated_at
+    }
 
-    return task_response
+    return TaskResponse.model_validate(task_dict)
 
 
 @router.patch("/{task_id}/toggle", response_model=TaskResponse)
@@ -168,10 +231,22 @@ async def toggle_task_completion(
     session.commit()
     session.refresh(task)
 
-    task_response = TaskResponse.model_validate(task)
-    task_response.tags = string_to_tags(task.tags)
+    # Convert task to dict with tags as list for response
+    task_dict = {
+        "id": task.id,
+        "user_id": task.user_id,
+        "title": task.title,
+        "description": task.description,
+        "due_date": task.due_date,
+        "priority": task.priority,
+        "tags": string_to_tags(task.tags),
+        "recursion_pattern": task.recursion_pattern,
+        "completed": task.completed,
+        "created_at": task.created_at,
+        "updated_at": task.updated_at
+    }
 
-    return task_response
+    return TaskResponse.model_validate(task_dict)
 
 
 @router.delete("/{task_id}", response_model=MessageResponse)

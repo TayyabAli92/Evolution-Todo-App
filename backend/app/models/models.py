@@ -10,6 +10,16 @@ class PriorityEnum(str, Enum):
     MEDIUM = "Medium"
     LOW = "Low"
 
+    @classmethod
+    def _missing_(cls, value):
+        """Handle case-insensitive enum lookup"""
+        if isinstance(value, str):
+            value = value.capitalize()
+            for member in cls:
+                if member.value == value:
+                    return member
+        return None
+
 
 class User(SQLModel, table=True):
     """Users table - stores user authentication information"""

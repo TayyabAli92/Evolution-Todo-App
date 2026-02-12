@@ -543,11 +543,13 @@ class ApiClient {
   }
 
   async createTodoItem(todoItemData: TaskCreate): Promise<Task> {
+    console.log('[API] Creating task with data:', JSON.stringify(todoItemData, null, 2));
     const response = await this.fetchWithTimeout(`${this.baseUrl}/api/v1/tasks`, {
       method: 'POST',
       headers: await this.getHeadersWithAuth(),
       body: JSON.stringify(todoItemData),
     }, 30000); // 30 second timeout
+    console.log('[API] Create task response status:', response.status);
     return this.handleResponse<Task>(response);
   }
 
