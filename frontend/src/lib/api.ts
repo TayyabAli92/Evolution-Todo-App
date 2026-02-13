@@ -1,7 +1,7 @@
 import { User, UserRegistration, UserLogin, LoginResponse, Task, TaskCreate, TaskUpdate, Category, CategoryCreate, Todo, TodoCreate, TodoUpdate } from '../types';
 import { transformBackendTodosToFrontend, transformBackendTodoToFrontend, transformFrontendTodoCreateToBackend, transformFrontendTodoUpdateToBackend } from './data-transformers';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://tayyab92-evaluation-todo-app-backend.hf.space';
 console.log('API Client - Initialized with base URL:', API_BASE_URL);
 
 // Create a base API client with common functionality
